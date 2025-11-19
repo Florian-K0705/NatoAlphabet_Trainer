@@ -86,7 +86,7 @@ function TextInput ({ answer,  generator }) {
   return (
     <div className='Input'>
       <div>
-        <input ref={ inputRef } onKeyDown={(e) => {if (e.key == "Enter") {handleClick();}} } type='text' />
+        <input ref={ inputRef } onKeyDown={(e) => {if (e.key === "Enter") {handleClick();}} } type='text' />
       </div>
       <div>
         <button onClick={ handleClick }>&#x27FE;</button>
