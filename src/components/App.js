@@ -47,17 +47,19 @@ function getRandomLetter () {
 }
 
 
-function LetterView ( {letter} ) {
+function LetterView ( { color,  letter } ) {
+
   return (
     <div className='View'>
-      <div className='LetterBox'>
+      <div className={ color }>
         <h1>{ letter }</h1>
       </div>
     </div>
   );
 }
 
-function TextInput ({ answer,  generator }) {
+
+function TextInput ({ answer,  generator, set_color }) {
 
   const inputRef = useRef(null);  
 
@@ -65,19 +67,20 @@ function TextInput ({ answer,  generator }) {
 
     let v = inputRef.current.value;
 
-    console.log("Eingabe: ", v);
 
 
     if (v === answer) {
-      console.log("Ja richtig!");
 
       inputRef.current.value = "";
       inputRef.current.focus();
 
+      set_color("LetterBox");
+
       generator();
 
+
     } else {
-      console.log("Nein, das war falsch!");
+      set_color("LetterBox_red");
     }
 
   }
@@ -102,6 +105,7 @@ function App() {
 
   const [letter, setLetter] = useState(start[0]);
   const [answer, setAnswer] = useState(start[1]);
+  const [color, setColor] = useState("LetterBox");
 
 
   const generate_new_letter = () => {
@@ -111,8 +115,6 @@ function App() {
     let new_letter = new_pair[0];
     let new_answer = new_pair[1];
 
-    console.log(new_answer);
-
     setLetter(new_letter);
     setAnswer(new_answer);
   };
@@ -120,8 +122,8 @@ function App() {
 
   return (
     <div className='App'>
-      <LetterView letter={ letter }/>
-      <TextInput answer={ answer } generator={ generate_new_letter }/>
+      <LetterView color={color} letter={ letter }/>
+      <TextInput answer={ answer } generator={ generate_new_letter } set_color = { setColor } />
     </div>
 );
 }
