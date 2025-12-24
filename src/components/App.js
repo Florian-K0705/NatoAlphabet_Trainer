@@ -1,4 +1,5 @@
 import './App.css';
+import data from "./data/french_voc.json"
 
 import { useState } from 'react';
 import { useRef } from "react";
@@ -10,34 +11,7 @@ function getRandomInt(max) {
 
 function getRandomLetter () {
 
-  let alphabet = [
-    ["a" , "alpha"], 
-    ["b" , "bravo"],
-    ["c" , "charlie"],
-    ["d" , "delta"],
-    ["e" , "echo"],
-    ["f" , "foxtrot"],
-    ["g" , "golf"],
-    ["h" , "hotel"],
-    ["i" , "india"],
-    ["j" , "juliett"],
-    ["k" , "kilo"],
-    ["l" , "lima"],
-    ["m" , "mike"],
-    ["n" , "november"],
-    ["o" , "oscar"],
-    ["p" , "papa"],
-    ["q" , "quebec"],
-    ["r" , "romeo"],
-    ["s" , "sierra"],
-    ["t" , "tango"],
-    ["u" , "uniform"],
-    ["v" , "victor"],
-    ["w" , "whiskey"],
-    ["x" , "x-ray"],
-    ["y" , "yankee"],
-    ["z" , "zulu"],
-  ]
+  let alphabet = data.data;
 
   const len = alphabet.length;
   const random_index = getRandomInt(len);
@@ -122,10 +96,11 @@ function App() {
 
   return (
     <div className='App'>
-      <LetterView color={color} letter={ letter }/>
-      <TextInput answer={ answer } generator={ generate_new_letter } set_color = { setColor } />
+        <LetterView color={color} letter={ letter }/>
+        <TextInput answer={ answer } generator={ generate_new_letter } set_color = { setColor } />
+        <button onClick={() => {alert(answer);}}>Lösung</button>
     </div>
-);
+  );
 }
 
 export default App;
