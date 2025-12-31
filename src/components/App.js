@@ -1,5 +1,5 @@
 import './App.css';
-import data from "./data/french_voc.json"
+import data from "./data/arabic_alphabet.json"
 
 import { useState } from 'react';
 import { useRef } from "react";
